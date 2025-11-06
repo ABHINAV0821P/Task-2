@@ -1,38 +1,178 @@
-.App {
-  text-align: center;
+/* --- CSS Variables for a Consistent Theme --- */
+:root {
+  --primary-color: #4a90e2;
+  --primary-hover-color: #357abd;
+  --danger-color: #e94f37;
+  --danger-hover-color: #c73e29;
+  --warning-color: #f5a623;
+  --warning-hover-color: #d9931f;
+  --success-color: #28a745;
+  --success-hover-color: #218838;
+  --light-gray-color: #f0f2f5;
+  --medium-gray-color: #dfe1e6;
+  --dark-gray-color: #6c757d;
+  --text-color: #172b4d;
+  --border-radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.2s;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--light-gray-color);
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding-top: 40px;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-color);
+  margin-top: 0;
+}
+
+/* --- Form Styles --- */
+.add-task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap; /* For error message */
+}
+
+.add-task-form input {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid var(--medium-gray-color);
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.add-task-form input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+/* --- Task List Styles --- */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.task-list li {
+  padding: 15px;
+  border-bottom: 1px solid var(--light-gray-color);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 16px;
+  transition: background-color var(--transition-speed);
+}
+
+.task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-list li:hover {
+  background-color: #fafafa;
+}
+
+.task-list li.completed {
+  opacity: 0.6;
+}
+
+.task-list li.completed .task-title {
+  text-decoration: line-through;
+}
+
+.task-title {
+  flex-grow: 1;
+  cursor: pointer;
+}
+
+/* --- Unified Button Styles --- */
+.btn {
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
   color: white;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
 }
 
-.App-link {
-  color: #61dafb;
+.btn:hover {
+  transform: translateY(-1px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn.btn-primary {
+  background-color: var(--primary-color);
+}
+.btn.btn-primary:hover {
+  background-color: var(--primary-hover-color);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.btn-edit { background-color: var(--warning-color); }
+.btn-edit:hover { background-color: var(--warning-hover-color); }
+
+.btn-save { background-color: var(--success-color); }
+.btn-save:hover { background-color: var(--success-hover-color); }
+
+.btn-cancel { background-color: var(--dark-gray-color); }
+.btn-cancel:hover { background-color: #5a6268; }
+
+.btn-delete {
+  background: none;
+  color: var(--danger-color);
+  font-size: 22px;
+  padding: 0 10px;
+  opacity: 0.6;
+  margin-left: auto; /* Pushes the delete button to the far right */
+}
+.btn-delete:hover {
+  opacity: 1;
+  transform: none; /* No vertical move for the delete icon */
+}
+
+/* --- Edit View Styles --- */
+.edit-input {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  font-size: 16px;
+}
+
+/* --- Error Message --- */
+.error-message {
+  color: #d93025;
+  background-color: #fbe9e7;
+  border: 1px solid #ffcdd2;
+  border-radius: var(--border-radius);
+  padding: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+  flex-basis: 100%; /* Make it take the full width of the form */
 }
